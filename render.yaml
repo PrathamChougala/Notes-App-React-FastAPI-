@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: notes-api
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    autoDeploy: true
+    envVars:
+      - key: FRONTEND_URL
+        value: https://your-frontend-domain.vercel.app
+      - key: DATABASE_URL
+        value: sqlite:///./notes.db
+    disk:
+      name: data
+      mountPath: /app
+      sizeGB: 1
